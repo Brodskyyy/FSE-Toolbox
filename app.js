@@ -8,8 +8,33 @@ const defs={
  volume:{name:'Volume',icon:'▤',description:'mL, L, m³, US and UK gallons',units:{mL:.001,L:1,'m³':1000,'US gal':3.785411784,'UK gal':4.54609},defaults:['L','UK gal'],caution:'US gallons and UK imperial gallons are different units.'},
  mass:{name:'Mass',icon:'⚖',description:'mg, g, kg and lb',units:{mg:.000001,g:.001,kg:1,lb:.45359237},defaults:['kg','lb'],caution:'These are mass units, not force units.'},
  flow:{name:'Flow rate',icon:'⇢',description:'L/min, L/h, m³/h and m³/min',units:{'L/min':1,'L/h':1/60,'m³/h':1000/60,'m³/min':1000},defaults:['L/min','m³/h'],caution:'Volumetric flow conversion only. Standard/normal gas flow and actual flow require reference pressure and temperature to be comparable.'},
- torque:{name:'Torque',icon:'🔧',description:'N·m, lbf·ft and lbf·in',units:{'N·m':1,'lbf·ft':1.3558179483314004,'lbf·in':0.1129848290276167},defaults:['N·m','lbf·ft'],caution:'Torque is force × perpendicular lever arm. Do not confuse lbf with lb mass.'}
- VoltagePressure:{name:'Voltage > Pressure',icon:'📈',description:'Sensor output voltage to pressure in bar',units:{'V':0.5,'bar':0}{'V':4.5,'bar':448},defaults:['V','bar'],caution:'Based on a voltae range of 0.5V-4.5V'},
+ torque:{name:'Torque',icon:'🔧',description:'N·m, lbf·ft and lbf·in',units:{'N·m':1,'lbf·ft':1.3558179483314004,'lbf·in':0.1129848290276167},defaults:['N·m','lbf·ft'],caution:'Torque is force × perpendicular lever arm. Do not confuse lbf with lb mass.'},
+ VoltagePressure: {
+    name: 'Voltage ↔ Pressure',
+    icon: '⚡',
+    description: '0.5–4.5 V sensor, 0–448 bar',
+
+    units: {
+        'V': 1,
+        'bar': 1
+    },
+
+    defaults: ['V', 'bar'],
+
+    caution: 'Valid range: 0.5–4.5 V / 0–448 bar',
+
+    toBase: (value, unit) => {
+        return unit === 'V'
+            ? (value - 0.5) * 112
+            : value;
+    },
+
+    fromBase: (value, unit) => {
+        return unit === 'V'
+            ? (value / 112) + 0.5
+            : value;
+    }
+},
 };
 const categories=[['⇄','Converters','General unit and specific component converters','converters'],['⚗','Gas calculators','Coming soon',null],['⌁','Tube bending','Coming soon',null],['▤','Reference tables','Coming soon',null],['☑','Checklists','Coming soon',null],['✎','Notes','Coming soon',null]];
 let current='pressure';function page(p){document.querySelectorAll('.page').forEach(s=>s.hidden=s.id!==p);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p||p==='converter'&&b.dataset.page==='converters'));window.scrollTo(0,0)}document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.back)));
