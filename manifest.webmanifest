@@ -1,1 +1,1 @@
-{"name":"FSE Toolbox","short_name":"FSE Toolbox","description":"Offline field service engineering toolbox","start_url":"./","scope":"./","display":"standalone","background_color":"#102c4b","theme_color":"#102c4b","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
+{"name":"FSE Toolbox","short_name":"FSE Toolbox","start_url":"./","scope":"./","display":"standalone","background_color":"#102c4b","theme_color":"#102c4b","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
